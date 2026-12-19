@@ -60,8 +60,11 @@ Codelab: *Build an AI Agent with Google ADK* (📄 30 min). Código reproducido 
 - `adk web agents --port 8765` arranca y `GET /list-apps` devuelve `["bloggeragent"]` (con `adk web` en la raíz del repo devolvía también `docs`: ver [05](05-riesgos-y-plan-b.md) #8).
 - **Ejecución con modelo real (parcial):** con `MODEL=gemini-3.5-flash` el agente raíz respondió y **llamó a la herramienta `RobustBlogPlanner` (42 s)**, es decir, la orquestación funciona. Inmediatamente después, el sub-agente recibió `503 UNAVAILABLE: This model is currently experiencing high demand`.
 
-**NO comprobado ⚠️**
-- Que el flujo completo termine (outline → artículo → 3 títulos alternativos). Hice 3 corridas el 2026-12-18 (`gemini-flash-latest`, `gemini-4-hydrogen`, `gemini-3.5-flash`); ninguna terminó por 503/504 del servicio (la primera ni siquiera produjo salida en minutos). **Reintenta antes del taller con `uv run python tests\run_blogger.py "<tema>"`**.
+**NO comprobado ⚠️ (causa identificada)**
+- Que el flujo completo termine (outline → artículo → 3 títulos alternativos). Ninguna de mis corridas terminó:
+  - 2026-12-18: 503/504 por alta demanda del servicio (`gemini-flash-latest`, `gemini-4-hydrogen`, `gemini-3.5-flash`).
+  - 2026-12-19: **`429 RESOURCE_EXHAUSTED`**. El error del servicio indica `quotaId: GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, `quotaValue: 5` → **5 solicitudes/min/modelo en free tier**. Con `PACED=1` (reintentos con espera de hasta 65 s, 10 intentos por llamada) esperé 601 s y siguió en 429.
+  - Conclusión: con una key gratuita este agente (>10 llamadas por tema) **no es viable**. Hace falta una key con facturación o la vía Vertex AI/ADC del codelab con créditos de GCP (⚠️ no la probé).
 - El despliegue a Cloud Run del codelab (requiere proyecto con facturación; no se probó).
 
 **Observación de código (leída, no ejecutada) ⚠️:** en el código del codelab, los "checkers" devuelven `"ok"`/`"retry"` como texto pero el `LoopAgent` no tiene un mecanismo para salir antes (solo `max_iterations=3`), así que probablemente siempre ejecuta las 3 iteraciones. Es una hipótesis a confirmar con una corrida completa; no lo afirmes en el escenario sin comprobarlo.

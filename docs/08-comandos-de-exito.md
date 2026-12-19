@@ -59,7 +59,7 @@ Cada paso sale como `[PASS]`/`[FAIL]` y el script devuelve exit code 0 solo si t
 | L3 | `agy -p "<pregunta>" --output-format stream-json` en carpeta con `gemini-api` | lee `…\skills\gemini-api\SKILL.md` **y** responde `gemini-4-hydrogen` | PASS |
 | L4 | `agy -p "Revisa la skill …"` con `revisar-skill` | ejecuta `validar_skill.py` (`run_command`) y `status: SUCCESS` | PASS |
 | L5 | `claude -p "Revisa la skill …"` con `revisar-skill` | invoca `revisar-skill` y ejecuta `validar_skill.py` | PASS |
-| L6 | `uv run python tests\run_blogger.py "<tema>"` (con `-Adk`) | llama a planner y writer y devuelve texto final > 500 caracteres | ver nota |
+| L6 | `uv run python tests\run_blogger.py "<tema>"` (con `-Adk`) | llama a planner y writer y devuelve texto final > 500 caracteres | **FAIL** (429 free tier; ver nota) |
 
 ## Nota sobre L6 (agente ADK) — límite de cuota de la key gratuita
 El 2026-12-19 L6 falló con **`429 RESOURCE_EXHAUSTED`**: la cuota de la key es `GenerateRequestsPerMinutePerProjectPerModel-FreeTier` con `quotaValue: 5` (5 solicitudes por minuto por modelo; lo confirmó la respuesta del servicio). El agente del codelab encadena 2 `LoopAgent` de hasta 3 iteraciones con 2 agentes cada uno, o sea **más de 10 llamadas por tema**, así que con una key gratuita choca casi seguro.
@@ -67,4 +67,5 @@ El 2026-12-19 L6 falló con **`429 RESOURCE_EXHAUSTED`**: la cuota de la key es 
 Consecuencias para el taller:
 - Con **key gratuita** el agente ADK no es una demo viable en vivo (y menos con decenas de asistentes).
 - Con **créditos/facturación de GCP** (la vía de Vertex AI del propio codelab: ADC, sin API key) el límite es distinto, pero ⚠️ **no lo pude probar**.
-- Para probarlo con key gratuita: `PACED=1` en `tests\run_blogger.py` reintenta 429/503/504 con espera. El resultado de esa corrida está en [03-casos.md](03-casos.md), Caso C.
+- Intento de rodeo: `PACED=1` en `tests\run_blogger.py` reintenta 429/503/504 con espera (hasta 65 s, 10 intentos). **Resultado: tras 601 s siguió en 429** (2026-12-19). Por eso **L6 queda FAIL en la última suite completa** y no lo marco como validado. Detalle en [03-casos.md](03-casos.md), Caso C.
+- Resumen de la última suite completa (`-Live -Adk`): **29 PASS, 1 FAIL (L6)** de 30.
