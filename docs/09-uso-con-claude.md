@@ -42,6 +42,12 @@ Si quieres forzarla, escribe `/` y el nombre de la skill, seguido de lo que quie
 - **Un prompt que le prohíbe leer archivos la desactiva.** [OK] Con "Sin usar internet ni leer archivos: ..." la skill `gemini-api` no se cargó y Claude respondió de memoria.
 - **No es gratis en tokens.** [OK] Cargar `gemini-api` subió el costo de la respuesta de USD 0.076 a 0.192 en una corrida; a cambio la respuesta fue más rápida (5 s contra 13 s) y alineada con la documentación de Google. Una corrida por caso, no es un benchmark.
 
+## 5b. Qué pasó al hacer los codelabs de Google con Claude (ver [11](11-codelabs-con-claude.md))
+- Las skills del codelab de Antigravity funcionan sin modificar con Claude Code, incluso las que nombran `run_command` o `view_file`: Claude usa sus propias herramientas.
+- **La activación automática no es determinista.** Con el prompt textual del codelab, `git-commit-formatter` se activó en 2 de 4 corridas y `license-header-adder` en 0 de 4. Con `/nombre-de-la-skill` pasó en todas las corridas.
+- **Recomendación para el taller:** en los ejercicios usa `/skill` al inicio del prompt; deja la pregunta natural como demostración de cómo decide el agente.
+- Una skill bien acotada no se activa fuera de su alcance, y eso es correcto (`firebase-basics` no se activó para una pregunta de Hosting porque su descripción lo excluye).
+
 ## 6. Ejemplos listos para el taller
 | Quieres… | Pregunta o comando |
 |---|---|

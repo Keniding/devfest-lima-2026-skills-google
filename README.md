@@ -16,6 +16,7 @@ Objetivo: que cada asistente **use, evalúe y cree Agent Skills** (`SKILL.md`), 
 | [docs/07-antigravity-cli.md](docs/07-antigravity-cli.md) | Instalar y validar `agy` (Antigravity CLI) con skills |
 | [docs/08-comandos-de-exito.md](docs/08-comandos-de-exito.md) | Todos los comandos de éxito con su aserción y resultado |
 | [docs/10-preguntas-y-comandos.md](docs/10-preguntas-y-comandos.md) | Preguntas directas y comandos `/skill` con su respuesta real (8 casos validados en Claude Code y Antigravity) |
+| [docs/11-codelabs-con-claude.md](docs/11-codelabs-con-claude.md) | Los codelabs de Google sobre skills (Antigravity, Gemini CLI, ADK) hechos con Claude Code, con aserciones |
 | [docs/09-uso-con-claude.md](docs/09-uso-con-claude.md) | Cómo se usa una skill con Claude Code: preguntar directo, invocar con `/`, verificar activación |
 
 ## Inicio rápido

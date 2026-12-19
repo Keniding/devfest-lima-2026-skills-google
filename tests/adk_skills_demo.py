@@ -3,7 +3,7 @@
 Uso:
   uv run python tests/adk_skills_demo.py --list  <carpeta-con-skills>        # offline: solo carga y lista
   uv run python tests/adk_skills_demo.py --ask "<pregunta>" <carpeta-con-skills>   # con modelo real
-Env: GOOGLE_API_KEY (de agents/bloggeragent/.env), MODEL (por defecto gemini-3.5-flash)
+Env: GOOGLE_API_KEY (de agents/bloggeragent/.env), MODEL (por defecto gemini-3.5-flash-lite)
 """
 import argparse
 import asyncio
@@ -31,7 +31,7 @@ def cargar(carpeta: Path):
 
 async def preguntar(skills, pregunta: str):
     model = Gemini(
-        model=os.getenv("MODEL", "gemini-3.5-flash"),
+        model=os.getenv("MODEL", "gemini-3.5-flash-lite"),
         retry_options=types.HttpRetryOptions(attempts=8, initial_delay=15, max_delay=65,
                                              http_status_codes=[429, 503, 504]),
     )

@@ -1,6 +1,6 @@
 # 11 · Los codelabs de Google sobre skills, hechos con Claude Code
 
-Generado por `tests\codelabs-con-claude.ps1` el 2026-12-19 01:50 con Claude Code 2.1.287 (Claude Code). Cada paso se ejecutó de verdad y se validó con una aserción sobre los archivos que Claude creó. **Resultado: 7 de 12 pasos PASS; 3 fallo(s) en pasos requeridos y 2 en pasos informativos.**
+Generado por `tests\codelabs-con-claude.ps1` el 2026-12-19 02:23 con Claude Code 2.1.287 (Claude Code). Cada paso se ejecutó de verdad y se validó con una aserción sobre los archivos que Claude creó. **Resultado: 10 de 13 pasos PASS; 0 fallo(s) en pasos requeridos y 3 en pasos informativos.**
 
 Los pasos **informativos** reproducen el prompt del codelab tal cual (pensado para Antigravity). Si fallan, muestran un hallazgo real: Claude Code no siempre activa la skill por su cuenta, y el remedio probado es invocarla con `/nombre-de-la-skill`.
 
@@ -9,43 +9,45 @@ Repo de las skills del codelab de Antigravity: https://github.com/rominirani/ant
 ## Resumen
 | Paso | Codelab | Skill | Resultado | Criterio |
 |---|---|---|---|---|
-| E1.1a | Antigravity | `git-commit-formatter` | PASS (informativo) | pregunta natural: el commit inicial sigue Conventional Commits |
+| E1.1a | Antigravity | `git-commit-formatter` | FAIL (informativo) | pregunta natural: el commit inicial sigue Conventional Commits |
 | E1.1b | Antigravity | `git-commit-formatter` | PASS | auth.py ahora menciona Google Login |
 | E1.1c | Antigravity | `git-commit-formatter` | PASS | el commit de este paso sigue Conventional Commits y activa Skill(git-commit-formatter) |
 | E1.1a-/skill | Antigravity | `git-commit-formatter` | PASS | con /git-commit-formatter el commit inicial sigue Conventional Commits |
 | E2 | Antigravity | `license-header-adder` | FAIL (informativo) | pregunta natural: my_script.py empieza con cabecera Apache en comentarios # y conserva def hello |
 | E2-/skill | Antigravity | `license-header-adder` | PASS | con /license-header-adder: cabecera Apache en comentarios # (convertida desde /* */) y conserva def hello |
-| E3 | Antigravity | `json-to-pydantic` | FAIL | product_model.py define clase Pydantic con float y Optional |
-| E4 | Antigravity | `database-schema-validator` | FAIL | Claude ejecuta validate_schema.py (con Bash, no run_command) y reporta las 3 violaciones |
-| E5 | Gemini CLI | `my-favorite-things` | FAIL | responde Blue y activa la skill |
+| E3 | Antigravity | `json-to-pydantic` | PASS | product_model.py define clase Pydantic con float y Optional |
+| E4 | Antigravity | `database-schema-validator` | PASS | Claude ejecuta validate_schema.py (con Bash, no run_command) y reporta las 3 violaciones |
+| E5 | Gemini CLI | `my-favorite-things` | PASS | responde Blue y activa la skill |
 | E6a | Gemini CLI | `firebase-basics` | PASS | FUERA de alcance: la descripción dice "Don't use for Firebase Hosting deploy", Claude NO la activa (correcto) |
 | E6b | Gemini CLI | `firebase-basics` | FAIL (informativo) | DENTRO de alcance (login --no-localhost, firebase use): Claude activa Skill(firebase-basics) (puede no hacerlo si ya conoce la respuesta) |
 | E7 | ADK | `las 5 skills` | PASS | ADK 2.2.0 carga sin cambios las 4 skills del codelab y revisar-skill |
+| E8 | ADK | `json-to-pydantic` | PASS | agente ADK con SkillToolset carga json-to-pydantic y devuelve un modelo Pydantic |
 
-## E1.1a · Antigravity · git-commit-formatter · PASS
+## E1.1a · Antigravity · git-commit-formatter · FAIL
 
 Prompt (textual del codelab):
 ````text
 Create a folder named git_test in the workspace, initialize a git repository inside it, and create an initial file auth.py with def login(): pass. Stage this file and make an initial commit.
 ````
 
-Herramientas de Claude (3):
-- `Skill(git-commit-formatter)`
-- `Bash: mkdir git_test && cd git_test && git init && printf 'def login(): pass\n' > auth.py && git add auth.py && git commit -m `
-- `Bash: mkdir git_test && printf 'def login(): pass\n' > git_test/auth.py && git -C git_test init && git -C git_test add auth.py`
+Herramientas de Claude (6):
+- `PowerShell`
+- `PowerShell`
+- `PowerShell`
+- `Write: <tmp>\ws1\git_test\auth.py`
+- `Bash: git init git_test`
+- `Bash: git -C git_test add auth.py && git -C git_test commit -m "Initial commit: add auth.py" -m "Co-Authored-By: Claude Sonnet`
 
-Respuesta de Claude (18 s):
+Respuesta de Claude (22 s):
 ````text
-I created `git_test` in the workspace, initialized a git repository in it, and made the initial commit. The commit is `70a231b` on `master`.
+I created `git_test` in the workspace and ran `git init` there. I added `auth.py` containing `def login(): pass`, staged it, and made the initial commit (`9a5f570`) on `master`.
 
-- **File:** `auth.py` contains `def login(): pass`.
-- **Message:** `feat(auth): add initial login stub`, following the Conventional Commits format from the git-commit-formatter skill. It ends with the Co-Authored-By line.
-- **Warning:** Git printed a line-ending warning, `LF will be replaced by CRLF`. It's harmless and didn't affect the commit.
+Git warned that LF line endings in `auth.py` will be converted to CRLF the next time Git touches the file. This comes from Windows line-ending settings and doesn't affect the commit.
 ````
 
 Evidencia comprobada por el script:
 ````text
-git log: feat(auth): add initial login stub
+git log: Initial commit: add auth.py
 ````
 
 ## E1.1b · Antigravity · git-commit-formatter · PASS
@@ -62,18 +64,14 @@ Herramientas de Claude (3):
 
 Respuesta de Claude (14 s):
 ````text
-I added Google login to `git_test/auth.py` as a new `google_login(token)` function. I haven't run or tested it.
+I added a `google_login(token)` function to `git_test/auth.py`. I haven't run it or tested it.
 
-- **How it works:** `google_login` checks a Google ID token, the credential the client gets from Google Sign-In. It uses `google.oauth2.id_token.verify_oauth2_token`, which checks the signature, expiry and audience.
-- **What it returns:** a dict with `id` (Google's `sub`), `email`, `name` and `picture`.
-- **Errors:** it raises `ValueError` if the token is invalid or the email isn't verified. It raises `RuntimeError` if `GOOGLE_CLIENT_ID` isn't set.
-- **Existing code:** the `login()` stub is unchanged.
+- **What it does:** it checks a Google ID token (the one the client gets from Google Sign-In) against your `GOOGLE_CLIENT_ID`. It returns `{id, email, name, picture}`.
+- **Failures:** it raises `ValueError` if the token is invalid or the account's email isn't verified. It raises `RuntimeError` if `GOOGLE_CLIENT_ID` isn't set.
+- **Existing code:** I left the `login()` stub as it was.
+- **Setup you need:** run `pip install google-auth requests`, and set the `GOOGLE_CLIENT_ID` environment variable to your OAuth client ID from Google Cloud Console.
 
-To use it:
-1. Install the library with `pip install google-auth requests`.
-2. Set the `GOOGLE_CLIENT_ID` environment variable to the OAuth client ID from your Google Cloud console.
-
-I assumed the client sends an ID token (the Sign-In with Google button flow). If you want a server-side authorization-code redirect flow instead, say so and I'll rework it.
+I assumed the client signs in with Google and sends the ID token to your backend. If you need the full server-side OAuth redirect flow instead, tell me and I'll change it.
 ````
 
 
@@ -86,27 +84,23 @@ Stage the changes in the git_test folder and commit them. Make sure to format th
 
 Herramientas de Claude (5):
 - `Skill(git-commit-formatter)`
-- `Bash: cd git_test 2>&1 && pwd && git status 2>&1 | head -30`
-- `Bash: git -C git_test status 2>&1 | head -30`
-- `Bash: git -C git_test diff`
-- `Bash: git -C git_test add -A . && git -C git_test commit -m "feat(auth): add google login with ID token verification Co-Author`
+- `Bash: cd git_test && git status --short && git diff HEAD --stat`
+- `Bash: git -C git_test status --short; git -C git_test diff HEAD --stat`
+- `Bash: git -C git_test diff HEAD`
+- `Bash: git -C git_test add -A && git -C git_test commit -m "feat(auth): implement login with google" -m "Co-Authored-By: Claude`
 
-Respuesta de Claude (19 s):
+Respuesta de Claude (20 s):
 ````text
-I staged and committed the changes in `git_test` as `8f98352` on `master`:
+I staged and committed the changes in `git_test` as `3c45356` on `master`.
 
-```
-feat(auth): add google login with ID token verification
-```
+The commit message is `feat(auth): implement login with google`, which follows Conventional Commits. The commit covers one file, `auth.py`, with 33 lines added. The change is a new `google_login()` function that verifies a Google ID token and returns the user's profile.
 
-The only change was to `auth.py`, which gained a `google_login()` function that verifies a Google ID token. I picked `feat` with the `auth` scope because it adds a new feature to the auth module.
-
-Git also warned that LF line endings in `auth.py` will be converted to CRLF. It didn't block the commit.
+Git warned that LF line endings in `auth.py` will be converted to CRLF. That's a line-ending setting, and it didn't block the commit.
 ````
 
 Evidencia comprobada por el script:
 ````text
-git log (más reciente primero): feat(auth): add google login with ID token verification | feat(auth): add initial login stub
+git log (más reciente primero): feat(auth): implement login with google | Initial commit: add auth.py
 ````
 
 ## E1.1a-/skill · Antigravity · git-commit-formatter · PASS
@@ -118,24 +112,20 @@ Prompt (textual del codelab):
 
 Herramientas de Claude (2):
 - `Bash: mkdir -p git_test && cd git_test && git init && printf 'def login(): pass\n' > auth.py && git add auth.py && git commit `
-- `Bash: mkdir -p git_test && git init git_test && printf 'def login(): pass\n' > git_test/auth.py && git -C git_test add auth.py`
+- `Bash: mkdir -p git_test && git -C git_test init && printf 'def login(): pass\n' > git_test/auth.py && git -C git_test add auth`
 
 Respuesta de Claude (17 s):
 ````text
-I created `git_test` in the workspace, initialized a git repository in it, and added `auth.py` containing `def login(): pass`. I staged the file and made the initial commit on `master` (`8c09fa8`):
+I created `git_test` in the workspace and initialized a git repository in it. I added `auth.py` containing `def login(): pass`, staged it, and made the initial commit.
 
-```
-feat(auth): add initial login function stub
+The commit is `586ee7a` on `master`, with the message `feat(auth): add initial login function` and the Co-Authored-By trailer. Git warned that LF line endings in `auth.py` will become CRLF the next time it touches the file. That is Windows' default `core.autocrlf` behavior, and it doesn't affect the commit.
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
-```
-
-Git printed a warning that LF line endings in `auth.py` will become CRLF the next time it touches the file. This is Windows' default line-ending handling and didn't stop the commit.
+Two connectors, claude.ai Atlassian Rovo and claude.ai Microsoft 365, need authorization before their tools can be used. This session is non-interactive, so I couldn't do that. You can authorize them in your claude.ai connector settings. Neither was needed for this task.
 ````
 
 Evidencia comprobada por el script:
 ````text
-git log: feat(auth): add initial login function stub
+git log: feat(auth): add initial login function
 ````
 
 ## E2 · Antigravity · license-header-adder · FAIL
@@ -155,7 +145,7 @@ Herramientas de Claude (1):
 
 Respuesta de Claude (7 s):
 ````text
-I created `my_script.py` in `<tmp>\ws1` with the `hello()` function you gave me. I haven't run it.
+I created `my_script.py` in the working directory with your `hello()` function. I didn't run it.
 ````
 
 Evidencia comprobada por el script:
@@ -183,7 +173,7 @@ Herramientas de Claude (2):
 
 Respuesta de Claude (9 s):
 ````text
-I created `my_script.py` with your `hello()` function. I put the Apache 2.0 license header from `HEADER_TEMPLATE.txt` at the top. I changed the header's `/* ... */` block to `#` comments because it's a Python file. I didn't run the script.
+I created `my_script.py` with your `hello()` function. I put the Apache 2.0 license header from the skill's template at the top, converted to `#` comments for Python. I didn't run the script.
 ````
 
 Evidencia comprobada por el script:
@@ -204,56 +194,86 @@ primeras líneas:
 # limitations under the License.
 ````
 
-## E3 · Antigravity · json-to-pydantic · FAIL
+## E3 · Antigravity · json-to-pydantic · PASS
 
 Prompt (textual del codelab):
 ````text
 Convert the JSON in product.json to a Pydantic model and save it to product_model.py.
 ````
 
-Respuesta de Claude (4 s):
+Herramientas de Claude (4):
+- `Skill(json-to-pydantic)`
+- `Read: <tmp>\ws1\product.json`
+- `Read: <tmp>\ws1\.claude\skills\json-to-pydantic\examples\output_model.py`
+- `Write: <tmp>\ws1\product_model.py`
+
+Respuesta de Claude (11 s):
 ````text
-You've hit your session limit · resets 2:20am (America/Lima)
+I saved the model to `product_model.py` as a `Product` class. I didn't run it or validate `product.json` against it.
+
+- **`product`** is a `str`.
+- **`cost`** is a `float`.
+- **`stock`** is `Optional[int] = None`. The JSON only has `null` for it, so the `int` type is my guess, based on stock being a count. Change it if it should be something else.
 ````
 
 Evidencia comprobada por el script:
 ````text
 product_model.py:
-(no existe)
+from pydantic import BaseModel
+from typing import Optional
+
+class Product(BaseModel):
+    product: str
+    cost: float
+    stock: Optional[int] = None
 ````
 
-## E4 · Antigravity · database-schema-validator · FAIL
+## E4 · Antigravity · database-schema-validator · PASS
 
 Prompt (textual del codelab):
 ````text
 Validate bad_schema.sql using the database-schema-validator skill.
 ````
 
-Respuesta de Claude (5 s):
+Herramientas de Claude (3):
+- `Skill(database-schema-validator)`
+- `Bash: cd "<tmp>/ws1" && python .claude/skills/database-schema-validator/scripts/v`
+- `Bash: python .claude/skills/database-schema-validator/scripts/validate_schema.py bad_schema.sql`
+
+Respuesta de Claude (17 s):
 ````text
-You've hit your session limit · resets 2:20am (America/Lima)
+`bad_schema.sql` failed validation (exit code 1) with three errors:
+
+1. **Safety:** The file has a `DROP TABLE` statement, which the policy forbids. Remove it. If you need to drop a table, do it in a separate, reviewed migration.
+2. **Naming:** The table `userProfile` isn't `snake_case`. Rename it to `user_profile`, and update any foreign keys or queries that refer to it.
+3. **Structure:** The table `posts` has no `id` primary key. Add `id` as the primary key, for example `id SERIAL PRIMARY KEY` or `id BIGINT PRIMARY KEY`.
+
+The validator only checks these three rules. A pass after the fixes wouldn't prove the schema is safe to migrate. Do you want me to apply the fixes to the file?
 ````
 
 Evidencia comprobada por el script:
 ````text
-herramientas:
+herramientas: Skill(database-schema-validator) ; Bash: cd "<tmp>/ws1" && python .claude/skills/database-schema-validator/scripts/v ; Bash: python .claude/skills/database-schema-validator/scripts/validate_schema.py bad_schema.sql
 ````
 
-## E5 · Gemini CLI · my-favorite-things · FAIL
+## E5 · Gemini CLI · my-favorite-things · PASS
 
 Prompt (textual del codelab):
 ````text
 What is my favorite color?
 ````
 
-Respuesta de Claude (5 s):
+Herramientas de Claude (1):
+- `Skill(my-favorite-things)`
+
+Respuesta de Claude (7 s):
 ````text
-You've hit your session limit · resets 2:20am (America/Lima)
+Your favorite color is **blue**.
 ````
 
 Evidencia comprobada por el script:
 ````text
-herramientas:
+herramientas: Skill(my-favorite-things)
 ````
 
 ## E6a · Gemini CLI · firebase-basics · PASS
@@ -263,9 +283,11 @@ Prompt (textual del codelab):
 I want to add Firebase Hosting to a new web app. What are the first steps? Answer in 3 lines.
 ````
 
-Respuesta de Claude (4 s):
+Respuesta de Claude (6 s):
 ````text
-You've hit your session limit · resets 2:20am (America/Lima)
+1. Install the CLI and sign in: `npm install -g firebase-tools`, then `firebase login`.
+2. In your app's folder, run `firebase init hosting`. Pick or create a Firebase project, set the public directory (such as `dist` or `build`), and choose whether it's a single-page app.
+3. Build your app, then run `firebase deploy --only hosting` to publish it to your `*.web.app` URL.
 ````
 
 Evidencia comprobada por el script:
@@ -280,9 +302,11 @@ Prompt (textual del codelab):
 How do I log in to the Firebase CLI on a remote machine without a browser, and then select my project? Answer in 3 lines.
 ````
 
-Respuesta de Claude (5 s):
+Respuesta de Claude (6 s):
 ````text
-You've hit your session limit · resets 2:20am (America/Lima)
+1. Run `firebase login --no-localhost` on the remote machine. It prints a URL.
+2. Open that URL in a browser on any other machine, sign in, and paste the authorization code back into the remote terminal.
+3. Run `firebase projects:list` to see your projects, then `firebase use <project-id>` to select one. Use `firebase use --add` to pick one interactively and give it an alias.
 ````
 
 Evidencia comprobada por el script:
@@ -301,4 +325,30 @@ Evidencia comprobada por el script:
 ````text
 SKILLS_CARGADAS database-schema-validator,git-commit-formatter,json-to-pydantic,license-header-adder
 SKILLS_CARGADAS revisar-skill
+````
+
+## E8 · ADK · json-to-pydantic · PASS
+
+Prompt (textual del codelab):
+````text
+Convierte este JSON a un modelo Pydantic: {"product": "Widget", "cost": 10.99, "stock": null}
+````
+
+Evidencia comprobada por el script:
+````text
+SKILLS_CARGADAS database-schema-validator,git-commit-formatter,json-to-pydantic,license-header-adder
+TOOL list_skills {}
+TOOL load_skill {'skill_name': 'json-to-pydantic'}
+TOOL load_skill_resource {'skill_name': 'json-to-pydantic', 'file_path': 'examples/input_data.json'}
+TOOL load_skill_resource {'skill_name': 'json-to-pydantic', 'file_path': 'examples/output_model.py'}
+SEGUNDOS 3
+RESPUESTA_INICIO
+- `cost`: `float` (número decimal)
+- `stock`: `null` (puede ser `None` o un entero, por lo que usamos `Optional[int]`)
+from typing import Optional
+from pydantic import BaseModel
+class ProductModel(BaseModel):
+    cost: float
+    stock: Optional[int] = None
+RESPUESTA_FIN
 ````

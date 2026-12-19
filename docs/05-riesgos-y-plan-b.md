@@ -17,6 +17,8 @@ Todo lo de esta lista **ocurrió realmente** durante la preparación (2026-12-18
 | 11 | `skills.google` no es renderizable por herramientas de texto | Páginas dinámicas | Los datos de cursos salen de resúmenes de páginas; [NO VERIFICADO] verifica en vivo con tu cuenta |
 | 12 | ADK Blogger: **`429 RESOURCE_EXHAUSTED`** | La key es free tier: `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, **5 solicitudes/min/modelo** (dato del propio error). El agente hace >10 llamadas por tema | No lo uses como demo central con keys gratuitas. Con créditos de GCP (Vertex AI, ADC) el límite es otro ([NO VERIFICADO]) |
 
+| 13 | `429` por **cuota diaria** del free tier | El error del servicio indica `GenerateRequestsPerDayPerProjectPerModel-FreeTier` con `quotaValue: 20`: **20 solicitudes por día por modelo** (y 5 por minuto). Mis pruebas agotaron `gemini-4-hydrogen` el 2026-12-19; `retryDelay` ~4236 s | Cada asistente con su propia key y pocas llamadas. Cada modelo tiene cuota propia: `gemini-3.5-flash-lite` seguía disponible. Claude Code y `agy` no usan esta cuota |
+
 ## Plan B si falla la red o el modelo
 1. Tener **pre-grabadas** (o capturas de) las salidas de `docs/03-casos.md`.
 2. `demos/ab-gemini-api/` y `demos/own-skill/` ya contienen las skills instaladas: se pueden mostrar sin descargar nada.

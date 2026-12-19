@@ -174,7 +174,7 @@ $o2 = uv run python tests\adk_skills_demo.py --list (Join-Path $Repo 'skills') 2
 $okL = ($o1 -match 'SKILLS_CARGADAS database-schema-validator,git-commit-formatter,json-to-pydantic,license-header-adder') -and ($o2 -match 'SKILLS_CARGADAS revisar-skill')
 Paso 'E7' 'ADK' 'las 5 skills' 'uv run python tests/adk_skills_demo.py --list <carpeta>' ([pscustomobject]@{ Seg = 0; Tools = @(); Resp = ''; Ok = $true }) $okL 'ADK 2.2.0 carga sin cambios las 4 skills del codelab y revisar-skill' (($o1 + $o2).Trim())
 if (-not $SinAdk) {
-    $env:PYTHONUNBUFFERED = '1'; $env:MODEL = 'gemini-3.5-flash'
+    $env:PYTHONUNBUFFERED = '1'; $env:MODEL = 'gemini-3.5-flash-lite'
     $q = 'Convierte este JSON a un modelo Pydantic: {"product": "Widget", "cost": 10.99, "stock": null}'
     $sw = [Diagnostics.Stopwatch]::StartNew()
     $o3 = uv run python tests\adk_skills_demo.py --ask $q $ag 2>&1 | Out-String
