@@ -2,6 +2,7 @@
 Regenera las carpetas de demo del taller (instala skills reales con la CLI `skills`).
 Uso: pwsh scripts\preparar-demos.ps1
 Crea en demos\:
+  claude       Claude Code + gemini-api + revisar-skill (preguntas y comandos /)
   ab-control   Claude Code, SIN skills (control del A/B)
   ab-gemini-api Claude Code + gemini-api (google/skills)
   own-skill    Claude Code + revisar-skill (ruta local)
@@ -23,6 +24,9 @@ function Instalar([string]$dir, [string]$src, [string]$skill, [string]$agente) {
     } finally { Pop-Location }
 }
 
+$claude = Nueva 'claude'
+Instalar $claude 'google/skills' 'gemini-api' 'claude-code'
+Instalar $claude $Own 'revisar-skill' 'claude-code'
 Nueva 'ab-control' | Out-Null
 Nueva 'agy-control' | Out-Null
 Instalar (Nueva 'ab-gemini-api') 'google/skills' 'gemini-api' 'claude-code'

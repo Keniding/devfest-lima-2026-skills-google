@@ -15,6 +15,7 @@ Objetivo: que cada asistente **use, evalúe y cree Agent Skills** (`SKILL.md`), 
 | [docs/06-fuentes.md](docs/06-fuentes.md) | Fuentes y fecha de consulta |
 | [docs/07-antigravity-cli.md](docs/07-antigravity-cli.md) | Instalar y validar `agy` (Antigravity CLI) con skills |
 | [docs/08-comandos-de-exito.md](docs/08-comandos-de-exito.md) | Todos los comandos de éxito con su aserción y resultado |
+| [docs/10-preguntas-y-comandos.md](docs/10-preguntas-y-comandos.md) | Preguntas directas y comandos `/skill` con su respuesta real (8 casos validados en Claude Code y Antigravity) |
 | [docs/09-uso-con-claude.md](docs/09-uso-con-claude.md) | Cómo se usa una skill con Claude Code: preguntar directo, invocar con `/`, verificar activación |
 
 ## Inicio rápido
@@ -34,6 +35,7 @@ agy -p "¿Qué ID de modelo Gemini uso por defecto y qué paquete pip instalo?"
 pwsh tests\validar-taller.ps1            # rápido, sin modelos
 pwsh tests\validar-taller.ps1 -Live      # + Claude Code, agy y Gemini API reales
 pwsh scripts\preparar-demos.ps1          # regenera demos\ (no se versionan las skills de terceros)
+pwsh tests\capturar-respuestas.ps1       # ejecuta preguntas y /comandos y regenera docs\10-preguntas-y-comandos.md
 ```
 
 ## Estado de validación (2026-12-19)

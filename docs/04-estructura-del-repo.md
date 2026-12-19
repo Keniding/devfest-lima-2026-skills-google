@@ -13,7 +13,9 @@ devfest/
 │   ├── 05-riesgos-y-plan-b.md     Qué falló al preparar y qué hacer
 │   ├── 06-fuentes.md              URLs y fecha de consulta
 │   ├── 07-antigravity-cli.md      Instalar y validar agy con skills
-│   └── 08-comandos-de-exito.md    Mapa de comandos de éxito + aserciones
+│   ├── 08-comandos-de-exito.md    Mapa de comandos de éxito + aserciones
+│   ├── 09-uso-con-claude.md       Cómo se usa una skill con Claude Code
+│   └── 10-preguntas-y-comandos.md Preguntas directas y /comandos con su respuesta real (generado)
 ├── skills/
 │   └── revisar-skill/             Skill propia del taller
 │       ├── SKILL.md
@@ -25,6 +27,7 @@ devfest/
 ├── scripts/
 │   └── preparar-demos.ps1         Regenera demos\ instalando skills reales (Claude Code y Antigravity)
 ├── demos/                         (las carpetas con skills instaladas NO se versionan; ver .gitignore)
+│   ├── claude/                    gemini-api + revisar-skill para Claude Code (preguntas y /comandos)
 │   ├── ab-control/, agy-control/  Carpetas SIN skills (control del A/B; Claude Code / Antigravity)
 │   ├── ab-gemini-api/             gemini-api de google/skills para Claude Code (.claude/skills)
 │   ├── own-skill/                 revisar-skill desde ruta local (Claude Code)
@@ -32,6 +35,7 @@ devfest/
 │   └── gemini-api-run/            Código recomendado por la skill, entorno uv propio (google-genai 3.x)
 └── tests/
     ├── validar-taller.ps1         Suite con aserciones PASS/FAIL de todos los comandos de éxito
+    ├── capturar-respuestas.ps1    Ejecuta preguntas y /comandos y genera docs/10-preguntas-y-comandos.md
     └── run_blogger.py             Ejecuta el agente ADK sin UI (PACED=1 reintenta 429 del free tier)
 ```
 
