@@ -66,6 +66,6 @@ El 2026-12-19 L6 falló con **`429 RESOURCE_EXHAUSTED`**: la cuota de la key es 
 
 Consecuencias para el taller:
 - Con **key gratuita** el agente ADK no es una demo viable en vivo (y menos con decenas de asistentes).
-- Con **créditos/facturación de GCP** (la vía de Vertex AI del propio codelab: ADC, sin API key) el límite es distinto, pero ⚠️ **no lo pude probar**.
+- Con **créditos/facturación de GCP** (la vía de Vertex AI del propio codelab: ADC, sin API key) el límite es distinto, pero [NO VERIFICADO] **no lo pude probar**.
 - Intento de rodeo: `PACED=1` en `tests\run_blogger.py` reintenta 429/503/504 con espera (hasta 65 s, 10 intentos). **Resultado: tras 601 s siguió en 429** (2026-12-19). Por eso **L6 queda FAIL en la última suite completa** y no lo marco como validado. Detalle en [03-casos.md](03-casos.md), Caso C.
 - Resumen de la última suite completa (`-Live -Adk`): **29 PASS, 1 FAIL (L6)** de 30.

@@ -1,6 +1,6 @@
 # 06 · Fuentes (consultadas el 2026-12-18)
 
-Las páginas se leyeron con una herramienta que resume el contenido; las cifras clave se contrastaron ejecutando (ver ✅ en los otros documentos).
+Las páginas se leyeron con una herramienta que resume el contenido; las cifras clave se contrastaron ejecutando (ver [OK] en los otros documentos).
 
 ## Estándar y repositorio
 - Especificación: https://agentskills.io/specification

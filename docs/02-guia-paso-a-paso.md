@@ -1,13 +1,13 @@
 # 02 · Guía paso a paso del taller (45 min)
 
 Los horarios del taller en la agenda son **11:15–12:00** y **12:00–12:45** (sala *Workshops*), o sea 45 min por sesión.
-Todos los comandos de esta guía fueron **ejecutados el 2026-12-18** (Windows 11, PowerShell; Node 24.1.0, uv 0.9.21, Python 3.12.6, Claude Code 2.1.287). Lo que no pude ejecutar está marcado ⚠️.
+Todos los comandos de esta guía fueron **ejecutados el 2026-12-18** (Windows 11, PowerShell; Node 24.1.0, uv 0.9.21, Python 3.12.6, Claude Code 2.1.287). Lo que no pude ejecutar está marcado [NO VERIFICADO].
 
 > Agentes validados: **Antigravity CLI (`agy`)**, el agente de Google, y **Claude Code (`claude`)**; ambos aparecen en el README de `google/skills`. Instalación y detalles de `agy` en [07](07-antigravity-cli.md). **No uses Gemini CLI** (ver [05](05-riesgos-y-plan-b.md) #1).
 >
 > **Variante Antigravity** (sustituye en los pasos 2, 4 y 8):
 > - Paso 2: `-a antigravity` instala en `.agents\skills\`.
-> - Pasos 4 y 8: `agy -p "<pregunta>" --output-format stream-json --print-timeout 180s` (la activación se ve como un `read_file` sobre `…\skills\gemini-api\SKILL.md`; ✅ A/B: 17 s con skill vs 120 s y 9 búsquedas web sin ella).
+> - Pasos 4 y 8: `agy -p "<pregunta>" --output-format stream-json --print-timeout 180s` (la activación se ve como un `read_file` sobre `…\skills\gemini-api\SKILL.md`; [OK] A/B: 17 s con skill vs 120 s y 9 búsquedas web sin ella).
 > - Todo el flujo se valida con `pwsh tests\validar-taller.ps1 -Live` ([08](08-comandos-de-exito.md)).
 
 ## Plan de tiempos
@@ -31,13 +31,13 @@ claude --version      # o el agente que uses
 - Una **API key de Google AI Studio** (aistudio.google.com → *Get API key*) para el paso 5. Guárdala en un `.env`, nunca en el código ni en el chat.
 - Python **≥ 3.11** si vas a ejecutar código con `google-genai` 3.x.
 
-## Paso 1 · Explorar el catálogo (sin instalar nada) ✅
+## Paso 1 · Explorar el catálogo (sin instalar nada) [OK]
 ```powershell
 npx skills add google/skills --list
 ```
 Resultado observado: clona el repo y muestra **243 skills** con su descripción. `--list` no instala.
 
-## Paso 2 · Instalar UNA skill, para UN agente ✅
+## Paso 2 · Instalar UNA skill, para UN agente [OK]
 ```powershell
 mkdir demo; cd demo
 npx skills add google/skills -s gemini-api -a claude-code -y
@@ -49,15 +49,15 @@ Resultado observado:
 Para otros agentes cambia `-a`. Comprobado: `-a antigravity`, `-a gemini-cli` y `-a codex` instalan en `.\.agents\skills\<nombre>\`; `claude-code` en `.\.claude\skills\`.
 
 ```powershell
-npx skills list      # ✅ lista las skills del proyecto, su agente y su fuente
+npx skills list      # [OK] lista las skills del proyecto, su agente y su fuente
 ```
 
-> ⚠️ **No uses** `npx skills install github.com/google/skills` (comando del blog): en mi prueba instaló 207 skills sin preguntar.
+> [NO VERIFICADO] **No uses** `npx skills install github.com/google/skills` (comando del blog): en mi prueba instaló 207 skills sin preguntar.
 
-## Paso 3 · Leer antes de confiar ✅
+## Paso 3 · Leer antes de confiar [OK]
 Abre `.claude\skills\gemini-api\SKILL.md` y `references\attribution.md`. Pregunta al público: *¿qué le está pidiendo esta skill a mi agente que haga?* (Respuesta real: etiquetar `gcloud`/HTTP con una atribución de uso; ver [01 §6](01-marco-teorico.md)).
 
-## Paso 4 · La misma pregunta, sin y con skill ✅
+## Paso 4 · La misma pregunta, sin y con skill [OK]
 ```powershell
 $q = "Necesito llamar a Gemini desde Python para generar texto en una app nueva en Google Cloud. ¿Qué ID de modelo uso por defecto y qué paquete pip instalo? Responde en 2 líneas."
 cd demos\ab-control;     claude -p $q     # sin skill
@@ -77,7 +77,7 @@ Resultado observado (1 corrida cada una; los LLM no son deterministas):
 
 > Trampa que encontré: con la pregunta *"Sin usar internet ni leer archivos…"* la skill **no** se activó. Leer el `SKILL.md` es parte de usarla.
 
-## Paso 5 · Ejecutar el código que recomienda la skill ✅
+## Paso 5 · Ejecutar el código que recomienda la skill [OK]
 ```powershell
 cd demos\gemini-api-run
 # .env con GOOGLE_API_KEY (ver .env.example en agents\bloggeragent)
@@ -86,7 +86,7 @@ uv run python main.py
 ```
 Salida observada (21 s): una explicación de 2 líneas de qué es un Agent Skill, generada por `gemini-4-hydrogen` con `google-genai 3.12.0`. El script añade `timeout` y `HttpRetryOptions(attempts=4, http_status_codes=[429,500,503,504])` porque el servicio dio 503/504 esa noche.
 
-## Paso 6 · Crear tu primera skill ✅
+## Paso 6 · Crear tu primera skill [OK]
 ```powershell
 npx skills init mi-primera-skill
 ```
@@ -94,14 +94,14 @@ Genera `mi-primera-skill/SKILL.md` con un esqueleto (`name`, `description`, secc
 
 Ejemplo completo y probado: [`skills/revisar-skill/`](../skills/revisar-skill/) (con `scripts/validar_skill.py`).
 
-## Paso 7 · Instalar tu skill desde una ruta local ✅
+## Paso 7 · Instalar tu skill desde una ruta local [OK]
 ```powershell
 mkdir demos\own-skill; cd demos\own-skill
 npx skills add C:\ruta\a\devfest\skills -s revisar-skill -a claude-code -y
 ```
-Resultado observado: `✓ revisar-skill (copied)` en `.claude\skills\revisar-skill\` con `SKILL.md` y `scripts\validar_skill.py`. También se publica con `npx skills add <owner>/<repo>` si la subes a GitHub (lo indica la salida de `skills init`; ⚠️ no publiqué ninguna).
+Resultado observado: `revisar-skill (copied)` en `.claude\skills\revisar-skill\` con `SKILL.md` y `scripts\validar_skill.py`. También se publica con `npx skills add <owner>/<repo>` si la subes a GitHub (lo indica la salida de `skills init`; [NO VERIFICADO] no publiqué ninguna).
 
-## Paso 8 · Auditar una skill con tu skill ✅
+## Paso 8 · Auditar una skill con tu skill [OK]
 ```powershell
 claude -p "Revisa la skill que está en <ruta>\.claude\skills\gemini-api y dime si cumple la especificación y qué señales debo mirar a mano. Sé breve." --allowedTools "Skill" "Bash(python:*)" "Bash(uv:*)" "Read"
 ```
@@ -115,4 +115,4 @@ uv run --no-project python skills\revisar-skill\scripts\validar_skill.py <carpet
 ## Paso 9 · Siguiente nivel
 - **ADK + skills (caso C, [03-casos.md](03-casos.md))**: agente multi-agente del codelab de Google, probado.
 - **skills.google**: ver [03-casos.md](03-casos.md) §Caso D.
-- ⚠️ No probado aquí: Antigravity CLI, Skill Registry, despliegue en Cloud Run.
+- [NO VERIFICADO] No probado aquí: Antigravity CLI, Skill Registry, despliegue en Cloud Run.

@@ -15,6 +15,7 @@ Objetivo: que cada asistente **use, evalúe y cree Agent Skills** (`SKILL.md`), 
 | [docs/06-fuentes.md](docs/06-fuentes.md) | Fuentes y fecha de consulta |
 | [docs/07-antigravity-cli.md](docs/07-antigravity-cli.md) | Instalar y validar `agy` (Antigravity CLI) con skills |
 | [docs/08-comandos-de-exito.md](docs/08-comandos-de-exito.md) | Todos los comandos de éxito con su aserción y resultado |
+| [docs/09-uso-con-claude.md](docs/09-uso-con-claude.md) | Cómo se usa una skill con Claude Code: preguntar directo, invocar con `/`, verificar activación |
 
 ## Inicio rápido
 ```powershell
@@ -38,18 +39,18 @@ pwsh scripts\preparar-demos.ps1          # regenera demos\ (no se versionan las 
 ## Estado de validación (2026-12-19)
 | Pieza | Estado |
 |---|---|
-| Catálogo `google/skills` (243 skills), `npx skills add/list/init` para 4 agentes | ✅ ejecutado (suite) |
-| Instalar `gemini-api` y activarla: Claude Code **y Antigravity CLI** | ✅ ejecutado (A/B con log de herramientas) |
-| Código recomendado por la skill con `gemini-4-hydrogen` | ✅ ejecutado |
-| Skill propia `revisar-skill` (validar, instalar, activar) en Claude Code y `agy` | ✅ ejecutado |
-| Antigravity CLI 1.6.1 instalada (script oficial inspeccionado, SHA-512) | ✅ |
-| Agente ADK del codelab | 🟡 carga y orquesta; el flujo completo choca con la cuota gratuita (5 req/min) — ver [08](docs/08-comandos-de-exito.md) |
-| Gemini CLI | ❌ no usable con cuenta personal (retirado 18-jun-2026) |
-| Login interactivo de `agy`, TUI `/skills`, Skill Registry | ⚠️ no probado |
-| Cursos/labs de skills.google y créditos | ⚠️ solo leído; sin cuenta |
+| Catálogo `google/skills` (243 skills), `npx skills add/list/init` para 4 agentes | [OK] ejecutado (suite) |
+| Instalar `gemini-api` y activarla: Claude Code **y Antigravity CLI** | [OK] ejecutado (A/B con log de herramientas) |
+| Código recomendado por la skill con `gemini-4-hydrogen` | [OK] ejecutado |
+| Skill propia `revisar-skill` (validar, instalar, activar) en Claude Code y `agy` | [OK] ejecutado |
+| Antigravity CLI 1.6.1 instalada (script oficial inspeccionado, SHA-512) | [OK] |
+| Agente ADK del codelab | [PARCIAL] carga y orquesta; el flujo completo choca con la cuota gratuita (5 req/min) — ver [08](docs/08-comandos-de-exito.md) |
+| Gemini CLI | [NO USABLE] con cuenta personal (retirado 18-jun-2026) |
+| Login interactivo de `agy`, TUI `/skills`, Skill Registry | [NO VERIFICADO] |
+| Cursos/labs de skills.google y créditos | [NO VERIFICADO] solo leído; sin cuenta |
 
 ## Secretos
 La única credencial es `GOOGLE_API_KEY`, en `agents/bloggeragent/.env`, **ignorado por git** (`.gitignore` bloquea `.env*`, claves, credenciales y las skills instaladas). Usa `agents/bloggeragent/.env.example` como plantilla. Cada asistente debe crear su propia key en [Google AI Studio](https://aistudio.google.com).
 
 ## Principio de este material
-Todo lo afirmado está marcado: ✅ ejecutado aquí, 📄 leído en fuente oficial, ⚠️ no verificado. Lo que no pude probar **está declarado como pendiente**.
+Todo lo afirmado está marcado: [OK] ejecutado aquí, [FUENTE] leído en fuente oficial, [NO VERIFICADO]. Lo que no pude probar **está declarado como pendiente**.
