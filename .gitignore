@@ -1,0 +1,39 @@
+# --- Secretos (NUNCA versionar) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+client_secret*.json
+.gemini/oauth_creds.json
+.aws/
+.netrc
+
+# --- Entornos y cachés ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.adk/
+.pytest_cache/
+node_modules/
+
+# --- Skills instaladas en las demos: se regeneran con scripts/preparar-demos.ps1 ---
+# (son copias de skills de terceros, p. ej. google/skills; no se redistribuyen aquí)
+demos/*/.claude/
+demos/*/.agents/
+demos/*/skills-lock.json
+.claude/skills/
+.agents/skills/
+skills-lock.json
+
+# --- IDE / SO / logs ---
+.idea/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
